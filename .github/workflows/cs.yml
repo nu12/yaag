@@ -1,0 +1,23 @@
+name: 'Continuous Security'
+
+on:
+  push:
+    branches:
+    - main
+  pull_request:
+    branches:
+    - main
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  security-events: write
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    name: 'Security scan'
+    steps:
+      - name: Scan
+        uses: nu12/templates/actions/scan/trivy/v1@main
